@@ -4,10 +4,11 @@ import Button from "./Game/./Button.jsx";
 import { useState, useEffect } from "react";
 import Shop from "./Game/./Shop.jsx";
 import "./Appearance/App.css";
-import DoomFire from "./Appearance/DoomFire.jsx";
+
 import JigsawPuzzle from "./Game/./JigsawPuzzle.jsx";
 import { initMusic, setMusicMuted } from "./Music/Music.js";
-
+import MainMenu from "./MainMenu.jsx";
+import GameView from "./GameView.jsx";
 // The shop as it looks at the start (and after a rebirth)
 function defaultShop(boughtJigsaw = false) {
     const items = [
@@ -201,104 +202,15 @@ function App() {
 
     if (gameState === "StartScreen") {
         return (
-            <>
-                <div className={`StartScreen ${isFading ? "fade-out" : ""}`}>
-                    <h1>Clicker Game</h1>
-
-                    <Button
-                        content={"Press Play"}
-                        onPressed={handlePlay}
-                        note={"D3"}
-                        duration={"16n"}
-                    />
-                    
-                    <Button
-                        content={"Clear Save Data"}
-                        onPressed={onPressClear}
-                    />
-                </div>
-
-                <DoomFire
-                    active={fireActive}
-                    onFinished={() => setFireActive(false)}
-                />
-            </>
+           <MainMenu isFading={isFading} handlePlay={handlePlay} onPressClear={onPressClear} fireActive={fireActive} setFireActive={setFireActive}></MainMenu>
         );
     }
 
     return (
-        <>
-            <div className="game-layout">
-
-                {/* Left: thing to click, plus rebirth and stats */}
-                <section className="left-column">
-                    <Clicker
-                        onPressed={onPressClicker}
-                        points={points}
-                    />
-
-                    <div className="rebirth-area">
-                        <Button
-                            content={"Rebirth"}
-                            onPressed={onPressRebirth}
-                        />
-
-                        <h4>
-                            Required points {10 + rebirthCount * 30}
-                        </h4>
-                    </div>
-
-                    <h3>Upgrade Stats</h3>
-
-                    <p>Multiplier Level: {MultiplierLvl}</p>
-                    <p>Auto Clicker Level: {AutoClickerLvl}</p>
-                    <p>Auto Clicker PPS: {AutoClickerLvl * MultiplierLvl}</p>
-                </section>
-
-                {/* Middle: where the jigsaw puzzle goes */}
-                <section className="middle-column">
-                    <JigsawPuzzle increasePoints={increasePoints} shouldRender={boughtJigsaw} />
-                </section>
-
-                {/* Right: shop items */}
-                <aside className="right-column">
-                    <Shop
-                        shop_elements={shopItems}
-                        buy_function={onPressBuy}
-                    />
-                </aside>
-
-            </div>
-
-            <div className="footer-bar">
-                <Button
-                    content={"Save"}
-                    onPressed={onPressSave}
-                />
-                <Button
-                    content={musicOn ? "Music: On" : "Music: Off"}
-                    onPressed={() => setMusicOn(prev => !prev)}
-                />
-                {/* <Button
-                    content={"[debug] Unlimited money"}
-                    onPressed={d_GetFreeMoney}
-                />
-                <Button
-                    content={"[debug] Pay your taxes"}
-                    onPressed={d_GetTheOppositeOfInfiniteMoney}
-                /> */}
-                <Button
-                    content={"Main Menu"}
-                    onPressed={toMainMenu}
-                />
-                {isSaving && (
-                    <h3 className="Saving">Saving...</h3>
-                )}
-                {musicSeed !== null && (
-                    <p>Music seed: {musicSeed}</p>
-                )}
-            </div>
-        </>
+        <GameView onPressRebirth={onPressRebirth} onPressClicker={onPressClicker} MultiplierLvl={MultiplierLvl} AutoClickerLvl={AutoClickerLvl} boughtJigsaw={boughtJigsaw} shopItems={shopItems} 
+        musicOn={musicOn} musicSeed={musicSeed} onPressSave={onPressSave} rebirthCount={rebirthCount} onPressBuy={onPressBuy} toMainMenu={toMainMenu} points={points} isSaving={isSaving}
+        
+        ></GameView>
     );
 
 }

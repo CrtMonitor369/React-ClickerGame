@@ -17,7 +17,8 @@
 #### DoomFire component which is just a graphical effect used upon save data erasure, it draws to the canvas
 #### Shop component, which is a component containing buttons that have purchase functions attached to them
 #### Virtual cursor component which adds a virtual cursor
-
+#### MainMenu component which is the viewing part of the main menu
+#### GameView component which is the viewing part of the game 
 ### Most important solutions and challenges
 
 #### I didn't have anything specific, but in general I wrestled with where to best contain the state

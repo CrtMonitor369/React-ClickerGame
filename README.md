@@ -15,7 +15,8 @@ The game's idea is to click a button acrue points, use said points to purchase u
 
 #### Installation and starting guide:
 It's a webpage, just download it and then go into the my-app folder inside of the downloaded folder
-and then Write npm run dev in the console inside the folder and then in a browser go to localhost:[the port here]
+and then write npm install, after which
+write npm run dev in the console inside the folder and then in a browser go to localhost:[the port here]
 
 # Main menu
 ![alt text](image-1.png)
